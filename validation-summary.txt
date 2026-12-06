@@ -1,0 +1,36 @@
+Visual Task Factory — Validation Summary
+Generated: 2026-12-06T11:52:42.693Z (Node export from the v48 build; see validation-summary.json)
+Source: visual-task-factory-final.html — build 55a79778-bd7f-432f-bc34-a1c9bca2a608, built 2026-12-06T11:27:11Z, MD5 562e280e7edb3534193e296df06304b7
+
+SCOPE — READ FIRST
+This summary covers data re-derivation + question/option integrity ONLY.
+Image-level pixel/geometry checks (validateImage) were NOT evaluated in this
+Node export (no browser canvas available). No image-validation claim is made
+here. The live-browser 240/240 validation run (v42 pass, 5 Dec 2026) remains
+the only live-browser validation evidence. Per the audit record, the validator
+code is unchanged between v42 and v48 (the v48 audit fixes touched only
+pipeline task IDs, the diagnostic log refresh, Regenerate wording, and
+accessibility).
+Correction 2026-12-06: in dataset.json, rendered_image_pass is null (NOT_EVALUATED) for all 240 tasks and each task's status reads PASS_DATA_INTEGRITY_ONLY.
+
+Tasks: 240 · Questions: 780
+Validator PASS (data + integrity): 240 · REJECTED: 0
+Data re-derivation passed: 240 / 240
+Question & option integrity passed: 240 / 240
+Warnings (no answer changes): 0
+
+Rejected tasks: none in this run.
+
+By family: bar 60/60 PASS, 240 questions · line 60/60 PASS, 240 questions · pie 60/60 PASS, 240 questions · traffic 60/60 PASS, 60 questions
+By difficulty: Easy 80/80 PASS, 260 questions · Medium 80/80 PASS, 260 questions · Hard 80/80 PASS, 260 questions
+
+Method: the page's own validateTaskData executed verbatim in Node v24.22.1 (vm context)
+from the v48 single-file export, over all 240 benchmark tasks (benchTask: family
+cycles bar/line/pie/traffic, difficulty cycles every 4 tasks, seed 3000+i*13,
+ids vtf-bench-1..240). The page's own validateImage was NOT executed (it needs
+browser canvas) and was replaced by a stub that contributes no failures. Correction 2026-12-06: the stub's true was changed to null (NOT_EVALUATED) in dataset.json after generation, so no field in this package can be read as image-validation evidence.
+Cross-check: these tallies match the dataset.json metadata counts for
+data re-derivation, question/option integrity and warnings (see
+validation-summary.json). Every number above was computed by the Independent
+Validator during this export run — data re-derivation and question/option
+integrity per task. Image-level checks were not evaluated in this run.
