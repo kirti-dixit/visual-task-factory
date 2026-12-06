@@ -200,3 +200,10 @@ with seeded generation. Canvas 2D decorative globe. Ground-truth engine and
 Checker in plain JavaScript. PDF exports via jsPDF with a built-in fallback PDF
 writer. Google Gemini API (`gemini-3.5-flash-lite`) for the optional live probe.
 See `docs/tech-stack.md` for the full stack and the reasons behind each choice.
+
+## Team & Contributions
+**Team PixelProof**
+- **Kirti Dixit** — Team Leader and Co-developer
+- **Keshav Choudhary** — Co-developer
+
+Both team members collaboratively designed, developed, tested and documented the Visual Task Factory v48 prototype. The submitted project represents their joint work.
