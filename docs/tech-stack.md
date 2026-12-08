@@ -4,53 +4,70 @@
 **Build:** v48  
 **Track:** 2 — Visual Task Factory
 
-### Core Technologies
+## 1. Core Technologies
 
-- **HTML5:** Provides the structure and components of the web application.
-- **CSS3:** Handles styling, layout, responsiveness and visual presentation.
-- **Vanilla JavaScript:** Powers chart generation, interactions, question creation, validation, scoring and exports.
-- **HTML Canvas 2D:** Renders synthetic charts and visual elements directly in the browser.
+- **HTML5:** Provides the structure and interface of the application.
+- **CSS3:** Handles styling, responsive layouts, visual presentation and accessibility-related states.
+- **Vanilla JavaScript (ES6+):** Powers chart generation, seeded task creation, question generation, validation, scoring, user interactions and exports.
+- **HTML Canvas 2D:** Renders synthetic charts and the decorative globe directly in the browser.
 
-The application is built as a single-file web application (`index.html`), without a frontend framework or build system.
+The prototype is a self-contained, single-file web application in `index.html`. It does not use a frontend framework, package manager or build process.
 
-### Chart Generation and Reproducibility
+## 2. Chart Generation and Reproducibility
 
-Charts are generated from structured data using a seeded `mulberry32` pseudo-random number generator. This ensures that the same seed reproduces the same task, including its data, chart, questions and reference answers.
+- A seeded **mulberry32 pseudo-random number generator** creates repeatable chart data.
+- Reusing the same family, difficulty and seed reproduces the same task, including its data, chart, questions and reference answers.
+- Supported chart and visual families include **bar, line, pie, donut, area, scatter, radar, histogram, combination and traffic-style visuals**.
+- The benchmark contains **240 tasks and 780 questions** across bar, line, pie and traffic families.
 
-Supported visualisations include bar, line, pie, donut, area, scatter, radar, histogram, combination and traffic-style charts.
+## 3. Ground Truth, Validation and Scoring
 
-### Ground Truth and Validation
+The Ground Truth Engine, Independent Validator and Checker are implemented in plain JavaScript.
 
-The Ground Truth Engine and independent Checker are implemented in plain JavaScript.
+- **Ground Truth Engine:** Calculates reference answers from the underlying data table before the chart is rendered; an AI model does not create the answer key.
+- **Independent Validator:** Checks task data, question and option integrity, and whether the question and answer are supported by the rendered visual.
+- **Checker:** Compares a model's response against the locked reference answer using the application's defined matching rules. Names use exact matching; numeric answers use the documented tolerance; trend answers are checked by direction.
+- The Tester does not receive the answer key. The Checker evaluates its response independently.
 
-- Reference answers are calculated mathematically from the source data.
-- The Validator checks data derivation, question and option integrity, and includes browser-side visual checks.
-- The Checker compares model responses against the reference answer key.
-- Numeric answers use defined tolerances, while names, choices, counts, colours and positions use appropriate exact matching.
-
-No AI model generates or judges its own answer key.
-
-### AI Integration
+## 4. Optional AI Integration
 
 **Google Gemini API — `gemini-3.5-flash-lite`**
 
-Gemini is used for optional real-model evaluation. Users enter their own API key through the application. It is stored in browser localStorage and is not embedded in the source code or repository.
+The Real Gemini Tester provides an optional live model-evaluation path.
 
-The application makes an API request only when a user explicitly runs a real test. Without a valid key or successful API response, results are not presented as real model scores.
+- A user supplies their own Gemini API key through the Model Battle settings in the application.
+- The key is stored in that user's browser `localStorage` and is used for requests to Google's Gemini API.
+- The key is not embedded in the source code and is not included in the repository.
+- A real result is shown only when a live API call succeeds. If no key is available or the call fails, the application does not present a simulated response as a real score.
+- Live Gemini testing works on the GitHub Pages deployment as well as when the application is opened locally. Internet access is required for this optional feature, and API usage may incur charges under Google's pricing.
 
-### Exports and Supporting Libraries
+## 5. Exports and Supporting Implementations
 
-- **jsPDF:** Generates PDF reports, with a built-in fallback PDF writer.
-- **Custom ZIP writer:** Packages dataset files using a JavaScript ZIP writer and CRC32 implementation.
-- **JSON and CSV:** Support structured dataset and question exports.
-- **Self-hosted fonts:** Keep typography available without depending on external font services.
+- **PDF reports:** Generated in the browser using jsPDF, with a built-in fallback PDF writer.
+- **Dataset ZIP:** Created using a custom JavaScript ZIP writer with CRC32 support.
+- **JSON and CSV:** Used for structured benchmark and question exports.
+- **Self-hosted fonts:** Keep the interface typography available without relying on an external font service.
 
-### Architecture
+Exports are generated on demand in the browser; the application does not upload them to a project backend.
 
-The seeded generator creates a data table that feeds the chart renderer, question generator and Ground Truth Engine. The Validator checks the generated task. Valid tasks can then be evaluated using simulated examples or the optional live Gemini integration. The Checker scores responses against the locked answer key, and results can be exported for inspection.
+## 6. Architecture and Workflow
 
-### Deployment and Dependencies
+The application follows a five-stage pipeline:
 
-The prototype runs locally in modern desktop and mobile browsers. It requires no server, database, backend, framework, npm installation or build step. Its core functionality does not require an internet connection. Internet access is needed only for the optional Gemini API evaluation.
+1. **Image Generator** creates a chart from seeded structured data.
+2. **Question Generator** creates chart-reading questions from that data.
+3. **Ground Truth Engine** calculates the reference answers.
+4. **Independent Validator** checks that the task is valid and supported by the visual.
+5. **Model Evaluator / Checker** scores the Tester's response against the locked answer key.
 
-**No API keys, passwords or private credentials are included in the submitted source code or repository.**
+The same generated task can be reproduced from its seed. The application also includes a task library, quiz, validation checker, error demonstrations, simulated model examples and optional real Gemini testing.
+
+## 7. Deployment, Dependencies and Requirements
+
+- **Hosting:** The static application is deployed through **GitHub Pages**.
+- **Local use:** The `index.html` file can also be opened in a modern desktop or mobile browser.
+- **Backend:** No project server, database or custom backend is required.
+- **Build tooling:** No npm installation, package manager or compilation step is required.
+- **Connectivity:** Core chart generation, question generation, validation and scoring run in the browser. Internet access is required for the optional live Gemini API test.
+
+No API keys, passwords or private credentials are included in the submitted source code or repository.
