@@ -13,9 +13,7 @@ answers from the data *before* the image is drawn — so the correct answer is k
 before any model is tested. An independent code Checker then scores model answers,
 so right and wrong are clearly separated.
 
-> **For judges:** open the `index.html` in this repository. Do not use any
-> hosted link for this project — the public link still serves an older
-> pre-v22 version. The file in this repository is the submission.
+> **For judges:** Try the live deployed application here: Visual Task Factory — Live Demo. The application is hosted on >GitHub Pages. The complete source code, documentation, methodology and supporting evidence are available in this >repository.
 
 ## The problem
 
@@ -105,9 +103,7 @@ if the API call fails, the card honestly shows SIMULATED instead of a fake score
 Every REAL test is logged in the session log with running accuracy, and the
 results can be downloaded as a PDF for measured findings evidence.
 
-Real runs happen on this file opened locally in your browser. The Muse-hosted
-card blocks the Gemini call via a CSP header, so no real call has ever been
-made from inside that hosted card.
+Real Gemini runs are supported on both the deployed GitHub Pages website and the locally opened application. Users must provide their own Gemini API key in the settings box under Model Battle → Real Gemini Tester. The key is stored in the user's browser localStorage and used to communicate with Google's Gemini API. No API keys are included in this repository. API usage may incur charges depending on Google's pricing and usage.
 
 ## Exports
 
